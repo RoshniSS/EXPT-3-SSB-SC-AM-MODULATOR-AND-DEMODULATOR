@@ -38,6 +38,50 @@ demodulation.
  Execute the code 
  If any Error, correct it in code and execute again 
  Verify the generated waveform using Tabulation and Model Waveform 
+# CODE
+<pre>
+am = 5;
+fm = 200;
+ac = 10;
+fc = 2000;
+fs = 20000;
+t = 0:1/fs:2/fm;
+
+em1 = am * cos(1.57 - (2 * %pi * fm * t));
+em2 = am * cos(2 * %pi * fm * t);
+ec1 = ac * cos(1.57 - (2 * %pi * fc * t));
+ec2 = ac * cos(2 * %pi * fc * t);
+
+subplot(4,1,1);
+plot(t, em1);
+title("Message Signal");
+xlabel("Time (s)");
+ylabel("Amplitude");
+
+subplot(4,1,2);
+plot(t, ec1);
+title("Carrier Signal");
+xlabel("Time (s)");
+ylabel("Amplitude");
+
+dsb1 = em1 .* ec1;
+dsb2 = em2 .* ec2;
+lsb = dsb1 + dsb2;
+
+subplot(4,1,3);
+plot(t, lsb);
+title("SSB-SC Lower Sideband (LSB)");
+xlabel("Time (s)");
+ylabel("Amplitude");
+
+usb = dsb1 - dsb2;
+
+subplot(4,1,4);
+plot(t, usb);
+title("SSB-SC Upper Sideband (USB)");
+xlabel("Time (s)");
+ylabel("Amplitude");
+</pre>
 # TABULATION 
 <img width="1499" height="875" alt="image" src="https://github.com/user-attachments/assets/7cfef369-eec1-4369-a741-93b88964cbcc" />
 
